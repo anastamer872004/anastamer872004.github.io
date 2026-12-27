@@ -1,0 +1,11 @@
+{
+  "name": "anas-tamer-ai-portfolio",
+  "version": "1.0.0",
+  "description": "Zero-dependency AI & Backend Engineer portfolio showcasing ML, DL, n8n, RAG, Backend, Computer Vision, NLP, AI Agents, and LLMs.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "python -m http.server 8080"
+  }
+}

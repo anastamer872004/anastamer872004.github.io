@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Anas Tamer Mahmoud — AI & Backend Software Engineer portfolio covering ML, DL, n8n, RAG, Backend, Computer Vision, NLP, AI Agents, and LLMs."
+  />
+  <meta name="theme-color" content="#080c14" />
+  <title>Anas Tamer Mahmoud — AI &amp; Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/hero.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/cards.css" />
+  <link rel="stylesheet" href="./styles/modal.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="container nav-inner" aria-label="Primary navigation">
+      <a class="brand-mark" href="#hero">
+        <span class="brand-monogram" aria-hidden="true">AT</span>
+        <span>Anas Tamer</span>
+      </a>
+
+      <ul id="primaryNavLinks" class="nav-links">
+        <li><a class="nav-link is-active" href="#hero">Overview</a></li>
+        <li><a class="nav-link" href="#domains">9 Pillars</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggleBtn"
+          class="btn-icon"
+          type="button"
+          aria-label="Switch to light theme"
+          title="Toggle color theme"
+        >☀</button>
+        <a
+          class="btn btn-primary nav-resume-btn"
+          href="./assets/Anas_Tamer_AI_Engineer_CV.pdf"
+          download="Anas_Tamer_AI_Engineer_CV.pdf"
+        >Download CV</a>
+        <button
+          id="mobileMenuToggle"
+          class="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-controls="primaryNavLinks"
+          aria-expanded="false"
+        >☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Open to AI Engineering, LLM &amp; Backend Roles</span>
+            </div>
+            <h1 class="hero-title">
+              Shipping Production <span class="hero-title-accent">AI Systems</span> From Models to Multi-Agent Backends.
+            </h1>
+            <p class="hero-lead">
+              I'm <strong>Anas Tamer Mahmoud</strong>, an AI &amp; Backend Software Engineer building observable LLM applications, Arabic/English Hybrid RAG engines, modular n8n agent automations, Computer Vision &amp; Deep Learning pipelines, and concurrency-safe FastAPI backends.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">Explore 9 Verified Projects</a>
+              <a
+                class="btn btn-secondary"
+                href="./assets/Anas_Tamer_AI_Engineer_CV.pdf"
+                download="Anas_Tamer_AI_Engineer_CV.pdf"
+              >Download CV PDF</a>
+              <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+            </div>
+            <div id="heroSocialLinks" class="social-row" aria-label="Developer profiles"></div>
+          </div>
+
+          <aside class="profile-card" aria-label="Engineer profile summary">
+            <div class="profile-head">
+              <div id="heroAvatarFrame" class="avatar-frame" aria-hidden="true">AT</div>
+              <div>
+                <div class="profile-name">Anas Tamer Mahmoud</div>
+                <div class="profile-role">AI &amp; Backend Software Engineer</div>
+              </div>
+            </div>
+            <div id="heroTelemetryList" class="telemetry-list"></div>
+          </aside>
+        </div>
+
+        <div id="heroMetricsStrip" class="metrics-strip" aria-label="Headline engineering metrics"></div>
+      </div>
+    </section>
+
+    <section id="domains" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Capability Matrix</div>
+          <h2 class="section-title">All 9 AI Engineering Pillars</h2>
+          <p class="section-subtitle">
+            Every pillar links directly to verified projects across production deployments, GitHub repositories, and local engineering labs. Click any card to filter matching systems.
+          </p>
+        </div>
+        <div id="domainsGrid" class="domains-grid"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Selected Work</div>
+          <h2 class="section-title">Production Systems, Research &amp; Labs</h2>
+          <p class="section-subtitle">
+            Filter by AI pillar, deployment status, or keyword (such as <code>pgvector</code>, <code>LSTM</code>, <code>SHA-256</code>, or <code>SMOTE</code>) and inspect full architecture breakdowns.
+          </p>
+        </div>
+
+        <div class="filter-toolbar" aria-label="Project filters">
+          <div class="filter-row">
+            <div id="domainFilterPills" class="filter-pills" role="group" aria-label="Filter by AI pillar"></div>
+          </div>
+          <div class="filter-row">
+            <div id="statusFilterPills" class="filter-pills" role="group" aria-label="Filter by publication status"></div>
+            <input
+              id="projectSearchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search stack, metric, or project..."
+              aria-label="Search projects"
+            />
+          </div>
+          <div id="projectsResultMeta" class="results-meta" aria-live="polite"></div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Credentials</div>
+          <h2 class="section-title">Experience, Education &amp; Achievements</h2>
+          <p class="section-subtitle">
+            Grounded in computer science fundamentals, backend engineering discipline, and national AI competition performance.
+          </p>
+        </div>
+
+        <div class="credentials-grid">
+          <div>
+            <h3 class="modal-section-heading">Experience &amp; Education</h3>
+            <div id="experienceTimeline" class="timeline-list"></div>
+          </div>
+          <div>
+            <h3 class="modal-section-heading">Competitions &amp; Problem Solving</h3>
+            <div id="achievementsTimeline" class="timeline-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Contact</div>
+          <h2 class="section-title">Let's Build Production AI Together</h2>
+          <p class="section-subtitle">
+            Available for AI Engineer, LLM/RAG Engineer, Automation Engineer, and Python Backend roles worldwide or in Cairo.
+          </p>
+        </div>
+        <div id="contactGrid" class="contact-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Anas Tamer Mahmoud · Built with zero-dependency HTML, CSS &amp; modular ES6+.</span>
+      <a class="nav-link" href="#hero">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div
+    id="caseStudyModal"
+    class="modal-backdrop"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProjectTitle"
+  >
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modalStatusBadge" class="status-badge"></span>
+          <h3 id="modalProjectTitle" class="modal-title"></h3>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close case study modal">✕</button>
+      </div>
+      <div id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
