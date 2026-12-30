@@ -19,7 +19,7 @@ export class EngineerProfileManifest {
       phone: '+20-1152930564',
       availability: 'Open to AI Engineering, LLM & Backend Roles',
       summary:
-        'B.S. in Computer Science (Zagazig University) building production LLM applications, Hybrid RAG engines, multi-agent n8n orchestrations, Computer Vision & Deep Learning pipelines, and observable FastAPI/PostgreSQL backends.',
+        'B.S. in Computer Science (Zagazig University) building production LLM applications, Hybrid RAG engines, multi-agent n8n orchestrations, Computer Vision & Deep Learning pipelines, and observable, load-tested FastAPI/PostgreSQL/Redis backends.',
       avatarUrl: AVATAR_URL,
       cvPath: CV_ASSET_PATH,
     });
@@ -58,7 +58,7 @@ export class EngineerProfileManifest {
   getHeadlineMetrics() {
     return Object.freeze([
       Object.freeze({ value: '9 / 9', label: 'AI Engineering Pillars Covered' }),
-      Object.freeze({ value: '1.00', label: 'OmniClinic RAG Recall@3' }),
+      Object.freeze({ value: '1.00', label: 'OmniClinic RAG Recall@3 & MRR' }),
       Object.freeze({ value: 'Top 3%', label: 'Beltone AI Hackathon (36 / 1,200+)' }),
       Object.freeze({ value: '21+', label: 'Live & Modular n8n Workflows' }),
     ]);
