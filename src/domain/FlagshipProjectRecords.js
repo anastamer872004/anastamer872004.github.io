@@ -180,6 +180,91 @@ export class FlagshipProjectRecords {
         ]),
         links: Object.freeze({}),
       }),
+      Object.freeze({
+        id: 'n8n-production-hybrid-rag',
+        title: 'Multi-Tenant Production Hybrid RAG Copilot (n8n)',
+        year: '2026',
+        status: PROJECT_STATUS.GITHUB,
+        featured: true,
+        domains: Object.freeze([
+          DOMAIN_KEYS.N8N,
+          DOMAIN_KEYS.RAG,
+          DOMAIN_KEYS.LLM,
+          DOMAIN_KEYS.NLP,
+          DOMAIN_KEYS.BACKEND,
+        ]),
+        summary:
+          'Single-workflow B2B SaaS Hybrid RAG API in pure n8n with SHA-256 API key auth, 3-tier RBAC isolation, sliding-window rate limiting, 256d Gemini + Okapi BM25 + RRF (k=60), escalation tickets, and live tenant metrics.',
+        problem:
+          'Enterprise multi-tenant copilots require strict tenant/RBAC isolation, predictable rate limiting, hybrid lexical-semantic retrieval, and auditability without deploying separate vector databases.',
+        metrics: Object.freeze([
+          '256d Cosine + BM25 + RRF',
+          '9/9 Security & Isolation Tests',
+          '55 Nodes · 0 External DBs',
+          'SHA-256 Auth · 3-Tier RBAC',
+        ]),
+        architecture: Object.freeze([
+          'Organized into 4 node groups backed by 5 persistent n8n Data Tables (Tenants, Documents, Chunks, Escalations, Audit Logs) with zero external vector database dependencies.',
+          'Enforces SHA-256 hashed X-API-Key authentication (401), admin RBAC ingest/metrics guards (403), per-tenant deduplication (409), and sliding-window rate limiting (429 Retry-After: 60).',
+          'Filters chunks by tenantId and 3-tier visibility before fusing 256-dim L2-normalized Gemini embeddings, Okapi BM25, and Reciprocal Rank Fusion (k = 60) with grounded synthesis.',
+          'Creates high-priority human escalation tickets on low-confidence answers, exposes an admin-only live tenant metrics endpoint, and captures runtime failures via an Error Trigger audit logger.',
+        ]),
+        stack: Object.freeze([
+          'n8n',
+          'Google Gemini',
+          'Okapi BM25',
+          'Reciprocal Rank Fusion',
+          'n8n Data Tables',
+          'JavaScript',
+          'RBAC',
+          'Webhooks',
+        ]),
+        links: Object.freeze({
+          github: 'https://github.com/anastamer872004/n8n-production-hybrid-rag',
+        }),
+      }),
+      Object.freeze({
+        id: 'n8n-enterprise-agentic-rag',
+        title: 'Enterprise Agentic RAG Knowledge Platform (n8n)',
+        year: '2026',
+        status: PROJECT_STATUS.GITHUB,
+        featured: true,
+        domains: Object.freeze([
+          DOMAIN_KEYS.N8N,
+          DOMAIN_KEYS.RAG,
+          DOMAIN_KEYS.AGENTS,
+          DOMAIN_KEYS.LLM,
+          DOMAIN_KEYS.NLP,
+        ]),
+        summary:
+          'Single-workflow Enterprise Agentic RAG platform built 100% natively in n8n featuring Form & API ingestion, adaptive LangChain multi-tool routing, LLM-as-a-Judge faithfulness scoring, and auto-rehydration on publish.',
+        problem:
+          'Standard RAG demos break after workflow restarts, hallucinate from stale memory, or fail to audit answer groundedness and citation quality across multi-document queries.',
+        metrics: Object.freeze([
+          '5/5 Groundedness & Relevance',
+          '69 Nodes · 5 Triggers',
+          'Auto-Rehydrate on Publish',
+          'LLM-as-a-Judge Guardrails',
+        ]),
+        architecture: Object.freeze([
+          '5 modular node groups spanning Form Upload (PDF/TXT/MD/CSV/JSON/DOCX) and REST API ingestion with schema validation (400), SHA-256 deduplication (409), and overwrite support.',
+          'Adaptive Agentic RAG Engine using a LangChain AI Agent (Gemini) with forced first-iteration tool calling to route between direct chat, catalog inspection, and multi-document retrieval.',
+          'LLM-as-a-Judge evaluator scoring groundedness (1–5), relevance (1–5), citation presence, and hallucination risk, logging every execution into a persistent Query Analytics Data Table.',
+          'Auto-rehydration branch rebuilds the vector index from persisted fullContent rows in RAG Documents Registry on publish (5 docs to 10 chunks in 2.53s).',
+        ]),
+        stack: Object.freeze([
+          'n8n',
+          'LangChain AI Agent',
+          'Google Gemini',
+          'LLM-as-a-Judge',
+          'n8n Data Tables',
+          'JavaScript',
+          'Webhooks',
+        ]),
+        links: Object.freeze({
+          github: 'https://github.com/anastamer872004/n8n-enterprise-agentic-rag',
+        }),
+      }),
     ]);
   }
 }
