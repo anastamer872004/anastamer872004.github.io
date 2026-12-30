@@ -265,6 +265,48 @@ export class FlagshipProjectRecords {
           github: 'https://github.com/anastamer872004/n8n-enterprise-agentic-rag',
         }),
       }),
+      Object.freeze({
+        id: 'n8n-text-to-sql-guardrails',
+        title: 'Enterprise Text-to-SQL Guardrails Engine (n8n)',
+        year: '2026',
+        status: PROJECT_STATUS.GITHUB,
+        featured: true,
+        domains: Object.freeze([
+          DOMAIN_KEYS.N8N,
+          DOMAIN_KEYS.LLM,
+          DOMAIN_KEYS.NLP,
+          DOMAIN_KEYS.BACKEND,
+        ]),
+        summary:
+          'Single-workflow 5-layer defense-in-depth Text-to-SQL engine in pure n8n with SHA-256 RBAC auth, prompt-injection firewall, schema pruning, deterministic read-only SQL verification, sandboxed JS execution, PII masking, and compliance metrics.',
+        problem:
+          'Exposing LLMs directly to SQL databases invites prompt injection, destructive DDL/DML execution, cross-role PII leaks, and runaway full-table queries.',
+        metrics: Object.freeze([
+          '5-Layer SQL Firewall',
+          '10/10 Security & SQL Tests',
+          'RBAC + PII Auto-Masking',
+          '0 External DBs · Pure n8n',
+        ]),
+        architecture: Object.freeze([
+          'Layer 1 & 2: SHA-256 X-API-Key authentication (401), sliding-window 60s per-role rate limiter (429 Retry-After), prompt-injection/DML input firewall (403), and dynamic role-pruned schema generation via Gemini with autoFix structured parsing.',
+          'Layer 3: Deterministic zero-trust SQL verifier enforcing single read-only SELECT, blocking comments/DDL/DML/UNION/tautologies/SELECT *, validating table allowlists and blocked columns (plus global ssnLast4), and auto-clamping LIMIT to role caps.',
+          'Layer 4: Sandboxed pure-JS SQL executor (zero eval/Function) supporting JOIN, WHERE, GROUP BY, HAVING, ORDER BY, aggregates, and arithmetic over 5 n8n Data Tables with 1-hop LLM repair re-verified through Layer 3.',
+          'Layer 5: Post-execution PII redaction (email/phone masking for privileged roles, blocking for analysts), grounded executive synthesis, admin-only compliance metrics endpoint, and Error Trigger audit logging.',
+        ]),
+        stack: Object.freeze([
+          'n8n',
+          'Text-to-SQL',
+          'Google Gemini',
+          'SQL Guardrails',
+          'RBAC',
+          'PII Redaction',
+          'n8n Data Tables',
+          'JavaScript',
+        ]),
+        links: Object.freeze({
+          github: 'https://github.com/anastamer872004/n8n-text-to-sql-guardrails',
+        }),
+      }),
     ]);
   }
 }

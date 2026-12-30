@@ -34,7 +34,7 @@ describe('ProjectFilterEngine', () => {
     const githubProjects = engine.filterProjects(projects, { status: PROJECT_STATUS.GITHUB });
     assert.equal(liveProjects.length, 3);
     assert.equal(localProjects.length, 2);
-    assert.equal(githubProjects.length, 6);
+    assert.equal(githubProjects.length, 7);
   });
 
   it('supports case-insensitive keyword search across stack, metrics, and architecture', () => {
@@ -47,6 +47,7 @@ describe('ProjectFilterEngine', () => {
     );
     assert.equal(engine.filterProjects(projects, { searchTerm: '3-Tier RBAC' })[0].id, 'n8n-production-hybrid-rag');
     assert.equal(engine.filterProjects(projects, { searchTerm: 'LLM-as-a-Judge' })[0].id, 'n8n-enterprise-agentic-rag');
+    assert.equal(engine.filterProjects(projects, { searchTerm: 'Text-to-SQL' })[0].id, 'n8n-text-to-sql-guardrails');
   });
 
   it('combines domain, status, and keyword filters and handles zero matches', () => {

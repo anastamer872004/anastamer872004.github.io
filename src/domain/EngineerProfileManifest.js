@@ -60,7 +60,7 @@ export class EngineerProfileManifest {
       Object.freeze({ value: '9 / 9', label: 'AI Engineering Pillars Covered' }),
       Object.freeze({ value: '1.00', label: 'OmniClinic RAG Recall@3 & MRR' }),
       Object.freeze({ value: 'Top 3%', label: 'Beltone AI Hackathon (36 / 1,200+)' }),
-      Object.freeze({ value: '23+', label: 'Live & Modular n8n Workflows' }),
+      Object.freeze({ value: '24+', label: 'Live & Modular n8n Workflows' }),
     ]);
   }
 
