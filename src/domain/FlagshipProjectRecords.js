@@ -182,7 +182,7 @@ export class FlagshipProjectRecords {
       }),
       Object.freeze({
         id: 'n8n-production-hybrid-rag',
-        title: 'Multi-Tenant Production Hybrid RAG Copilot v2.0 (n8n + Supabase)',
+        title: 'Multi-Tenant Production Hybrid RAG Copilot v2.1 (n8n + Supabase)',
         year: '2026',
         status: PROJECT_STATUS.GITHUB,
         featured: true,
@@ -194,20 +194,20 @@ export class FlagshipProjectRecords {
           DOMAIN_KEYS.BACKEND,
         ]),
         summary:
-          'Single-workflow B2B SaaS Hybrid RAG API (n8n + Supabase PostgreSQL 17 + pgvector 0.8.2) with SHA-256 auth, 3-tier RBAC in SQL, HNSW cosine + tsvector GIN OR-lexeme RRF (k=60) RPC, atomic CTE upserts, RLS, escalation tickets, and p95 metrics.',
+          'Single-workflow B2B SaaS Hybrid RAG API (n8n + Supabase PostgreSQL 17 + pgvector 0.8.2) with multi-format PDF/Image/HTML/CSV/JSON-to-Markdown conversion, structure-aware chunking, 3-tier RBAC in SQL, HNSW + tsvector GIN RRF (k=60), RLS, and p95 metrics.',
         problem:
-          'Enterprise multi-tenant copilots require strict SQL-enforced tenant/RBAC isolation, ACID vector writes, indexed hybrid lexical-semantic retrieval, rate limiting, and p95 observability without custom microservice bloat.',
+          'Enterprise multi-tenant copilots break when ingesting raw PDFs, HTML, and tables blindly or lacking SQL-enforced tenant/RBAC isolation, ACID vector writes, indexed hybrid retrieval, and p95 observability.',
         metrics: Object.freeze([
+          'PDF/HTML/CSV → GFM MD',
           'pgvector HNSW + FTS RRF',
-          '9/9 Live E2E Tests · 0 Warn',
-          '52 Nodes · 12 Postgres v2.8',
-          'RLS · Atomic CTE · p95 RPC',
+          '62 Nodes · 12 Postgres v2.8',
+          'RLS · Repeated Table Hdrs',
         ]),
         architecture: Object.freeze([
+          'Multi-format Markdown-first ingestion (27 nodes): accepts multipart, fileBase64, and JSON; blocks disallowed files (415) and routes PDF/Image to Gemini Multimodal, HTML to native Markdown with lossless GFM table sentinels, and CSV/JSON to deterministic GFM converters.',
+          'Structure-aware chunker tracking h1-h6 sectionPath hierarchy, keeping code fences atomic, splitting oversized GFM tables on whole rows with repeated header+separator rows, and storing full provenance in Supabase.',
           '4 node groups and 12 parameterized PostgreSQL v2.8 nodes over Supabase PostgreSQL 17 (5 RLS-locked tables, 18 HNSW/GIN/B-tree indexes, 3 SECURITY INVOKER RPCs, zero anon/authenticated grants, CA-verified TLS).',
-          'Enforces SHA-256 X-API-Key auth (401), admin RBAC guards (403), UNIQUE(tenant_id, content_hash) deduplication (409), atomic CTE doc+chunk upserts, and sliding-window rate limiting RPC (429 Retry-After: 60).',
-          'Pre-filters tenantId and 3-tier visibility inside hybrid_search_chunks() before fusing pgvector HNSW cosine (256d Gemini) and OR-joined plainto_tsquery GIN ranks via Reciprocal Rank Fusion (RRF, k = 60, verified 0.03279 top score).',
-          'Creates open high-priority escalation tickets on low-confidence answers, exposes a single-query get_tenant_metrics() JSONB RPC including p95LatencyMs, and captures crashes via an Error Trigger audit logger.',
+          'Pre-filters tenantId and 3-tier RBAC visibility inside hybrid_search_chunks() before fusing pgvector HNSW cosine (256d Gemini) and OR-joined plainto_tsquery GIN ranks via Reciprocal Rank Fusion (RRF, k = 60, verified 0.03279 top score), plus escalation tickets and p95 RPC metrics.',
         ]),
         stack: Object.freeze([
           'n8n',
@@ -215,8 +215,8 @@ export class FlagshipProjectRecords {
           'PostgreSQL 17',
           'pgvector HNSW',
           'tsvector GIN',
+          'Markdown Parsing',
           'Google Gemini',
-          'SQL RRF',
           'RLS',
         ]),
         links: Object.freeze({
